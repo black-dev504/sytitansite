@@ -7,7 +7,7 @@
         <p class="text-[#ACAFB1] text-[22px]">
             Proudly raising healthy, well-socialized American Bully dogs <br> with a focus on lineage, temperament, and lifelong companionship.</p>
 
-        <a href=""
+        <a href="{{route('dogs')}}"
            class="px-8 py-4 bg-primary rounded-full text-white hover:bg-primary/80 duration-300 transition-colors cursor-pointer">Explore Kennel</a>
     </div>
 

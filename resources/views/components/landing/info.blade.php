@@ -1,5 +1,5 @@
 <section
-    class="w-full min-h-screen py-12 md:py-20 flex flex-col items-center justify-center xl:px-28 lg:px-14 px-4 sm:px-8 bg-[#F9FAFB]/10">
+    class="w-full min-h-screen py-12 md:py-20 flex flex-col items-center justify-center xl:px-28 lg:px-14 px-4 sm:px-8 bg-gradient-to-tr from-primary/90 via-white via-70% to-white">
     <h2 class="text-3xl sm:text-4xl font-semibold pb-8 sm:pb-12 text-gray-900 text-center">What Defines Us</h2>
 
     <div x-data="{ activeTab: 'Mission'}" class="w-full mx-auto">
