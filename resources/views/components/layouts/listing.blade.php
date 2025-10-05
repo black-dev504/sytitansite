@@ -1,5 +1,4 @@
-
-
+@props(['title'=>'', 'image'=> ''])
 <div>
     <div class="relative h-66 w-full flex items-center justify-center overflow-hidden">
         <img
