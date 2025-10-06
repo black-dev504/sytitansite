@@ -14,6 +14,8 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'admin_prefix' => env('ADMIN_PREFIX', 'admin.'),
+    'domain' => env('APP_DOMAIN', 'sytitan.test'),
 
     /*
     |--------------------------------------------------------------------------

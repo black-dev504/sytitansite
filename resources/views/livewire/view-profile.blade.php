@@ -13,8 +13,8 @@
 
                 <div class="side-images flex flex-row lg:flex-col gap-4 lg:ml-4 mt-4 lg:mt-0 max-h-[400px] lg:h-[500px]">
                     @foreach($this->images as $image)
-                        <div wire:click="setMainImage('{{$image}}')" class="cursor-pointer w-1/3 lg:w-full h-1/3 overflow-hidden">
-                             <img src="{{$image}}" alt="profile" class="w-full h-full rounded-2xl shadow-md  hover:scale-3d ">
+                        <div wire:click="setMainImage('{{$image}}')" class="cursor-pointer w-1/3 lg:w-full h-1/3 overflow-hidden rounded-2xl hover:scale-105 {{ $this->mainImage === $image? 'border-3 border-primary': ''}}">
+                             <img src="{{$image}}" alt="profile" class="w-full h-full rounded-2xl shadow-md transition-all duration-200   " />
                         </div>
                     @endforeach
                 </div>

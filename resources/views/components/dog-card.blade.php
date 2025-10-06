@@ -1,6 +1,6 @@
 @props(['dog'])
 
-<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl   hover:scale-105 transition-all duration-300">
 
     <img alt="dog-image" src="{{$dog->image}}" class="w-full h-48 object-cover" />
     <div class="p-6  bg-gradient-to-tr from-zinc-800 via-zinc-900 via-80% to-primary">
