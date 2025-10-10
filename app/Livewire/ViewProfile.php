@@ -7,9 +7,9 @@ use Livewire\Component;
 
 class ViewProfile extends Component
 {
-    public $dog;
-    public $images = ['https://images.unsplash.com/photo-1517849845537-4d257902454a', 'https://images.unsplash.com/photo-1558788353-f76d92427f16', 'https://images.unsplash.com/photo-1517849845537-4d257902454a'];
-    public $mainImage = 'https://images.unsplash.com/photo-1517849845537-4d257902454a';
+    public Dog $dog;
+    public $mainImage;
+    public $sideImages = [];
     public $id;
 
     public function setMainImage($image)
@@ -19,13 +19,19 @@ class ViewProfile extends Component
     public function mount(Dog $dog)
     {
         $this->dog = $dog;
-//        $this->images = $dog->images;
+        $this->mainImage = $dog->display_image;
+        $this->sideImages = [$this->mainImage, ...$dog->additional_images];
+
+
+        logger($this->sideImages);
+
     }
 
     public function render()
     {
         $tags = $this->dog->tags->pluck('name')->toArray();
         return view('livewire.view-profile', [
+            'dog' => $this->dog,
             'similarDogs' => Dog::whereHas('tags', function ($query) use ($tags) {
                                 $query->whereIn('name', $tags);
                             })->where('id', '!=', $this->dog->id)->inRandomOrder()->take(3)->get()

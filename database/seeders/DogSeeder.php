@@ -18,12 +18,10 @@ class DogSeeder extends Seeder
             'serial_no' => 'GR123456',
             'gender' => 'Male',
             'status' => 1,
+            'sale_status' => 1,
             'age' => 3,
-            'images' => [],
-            'registries' => [
-                'AKC',
-                'UKC'
-            ],
+            'display_image' => 'r',
+            'additional_images' => [],
             'description' => 'A friendly and energetic dog.',
             'pedigree' => 'Champion bloodline',
             'height' => '60 cm',

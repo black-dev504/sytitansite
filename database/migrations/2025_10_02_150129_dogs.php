@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('color');
             $table->string('class');
             $table->string('gender');
-            $table->enum('status', [0, 1]);
             $table->integer('age');
             $table->string('head_size');
             $table->string('height');

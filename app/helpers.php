@@ -4,8 +4,10 @@ use Cloudinary\Asset\Image;
 use Cloudinary\Asset\Video;
 use Cloudinary\Configuration\Configuration;
 use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
+use Illuminate\Http\UploadedFile;
 
-if (! function_exists('cloudinary_url')) {
+if (! function_exists('cloudinary_url'))
+{
     function cloudinary_url($value, array $transformation = [], bool $bg_auto = false, string $media_type = 'image', bool $is_raw = false): ?string
     {
         if (empty($value)) {
@@ -36,5 +38,26 @@ if (! function_exists('cloudinary_url')) {
         }
 
         return (string) Image::fromParams($value, ['transformation' => [$transformation]]);
+    }
+}
+
+if (! function_exists('cloudinary_upload')) {
+     function cloudinary_upload(UploadedFile $file, $folder_name = null, bool $display= false, string $unique_id = null ):?string
+    {
+        if (empty($file)) {
+            return null;
+        }
+        $uploadedFile = Cloudinary::uploadApi()->upload(
+            $file->getRealPath(),
+            [
+                'folder' => $display?
+                            'dogs/'. $folder_name:
+                            $unique_id. '/'. $folder_name,
+                'use_filename' => true,
+                'unique_filename' => true,
+            ]
+        );
+
+        return $uploadedFile['public_id'];
     }
 }

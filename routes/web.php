@@ -3,6 +3,9 @@
 use App\Livewire\AllDogs;
 use App\Livewire\Bitches;
 use App\Livewire\Dashboard;
+use App\Livewire\DogList;
+use App\Livewire\Dogs;
+use App\Livewire\ManageDog;
 use App\Livewire\Puppies;
 use App\Livewire\Studs;
 use App\Livewire\ViewProfile;
@@ -20,6 +23,8 @@ Route::get('/profile/{dog}', ViewProfile::class)->name('dogs.view');
 Route::domain(config('app.admin_prefix').config('app.domain'))
     ->middleware(['auth'])->name('admin.')->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
+    Route::get('/dogs', DogList::class)->name('dogs.list');
+    Route::get('/dogs/manage/{dog}', ManageDog::class)->name('dogs.manage');
 });
 require __DIR__.'/auth.php';
 
