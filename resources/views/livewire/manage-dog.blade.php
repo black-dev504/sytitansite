@@ -7,7 +7,7 @@
                 <div class="w-48 h-48 border-4 bg-white border-primary rounded-full overflow-hidden -mt-24 ">
                     <img src="{{$this->dog->display_image}}" alt="" class=" h-full object-cover overflow-hidden"/>
                 </div>
-                <div>
+                <div class="items-center flex flex-col">
                     <h1 class="font-medium text-2xl text-primary">{{$this->dog->name}}</h1>
                     <span class="text-[#475467] text-sm dark:text-accent-content">{{$this->dog->serial_no}}</span>
                 </div>
@@ -35,16 +35,19 @@
             </div>
 
     </div>
-
-    <div class="flex flex-col">
-        <h4 class="text-xl font-medium ">Images</h4>
-        <div class=" flex flex-col gap-3 border mt-4 dark:border-white/10 rounded-xl w-full p-2">
-            <x-img-upload model="display_image" label="Display Image *" preview="displayImagePreview" />
-            <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
-                <x-img-upload model="additionalImageOne"  label="Additional Image 1 "  preview="additionalImageOnePreview" />
-                <x-img-upload model="additionalImageTwo" label="Additional Image 2" preview="additionalImageTwoPreview"/>
+        <div x-show="activeTab === 'images'" class="flex flex-col">
+            <div class=" flex flex-col gap-3 border mt-4 dark:border-white/10 rounded-xl w-full p-2">
+                <x-img-upload model="display_image" label="Display Image *" preview="displayImagePreview" />
+                <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
+                    <x-img-upload model="additionalImageOne"  label="Additional Image 1 "  preview="additionalImageOnePreview" />
+                    <x-img-upload model="additionalImageTwo" label="Additional Image 2" preview="additionalImageTwoPreview"/>
+                </div>
             </div>
         </div>
+
+    <div x-show="activeTab === 'basic_info'" class="flex flex-col">
+
+            <x-tabs.basic_info :dog="$this->dog" :editing="$this->editing"/>
     </div>
 
-</div>
+    </div>
