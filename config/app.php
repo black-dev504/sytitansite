@@ -125,4 +125,7 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'cloudinary_display_image_folder' => env('CLOUDINARY_DISPLAY_IMAGE_FOLDER', 'display'),
+    'cloudinary_additional_images_folder' => env('CLOUDINARY_ADDITIONAL_IMAGES_FOLDER', 'additional_images'),
+
 ];

@@ -19,7 +19,7 @@ class Dashboard extends Component
         $stats = $this->dogs;
         $this->dispatch('updateChart',
             status : [$stats['active_dogs'], $stats['pending_dogs'], $stats['suspended_dogs']],
-            sale: [$stats['sale_count'], $stats['not_for_sale_count']]
+            sale: [$stats['sale_count'], $stats['not_for_sale_count'], $stats['reserved']]
         );
         $this->dispatch('$refresh');
     }
@@ -32,6 +32,7 @@ class Dashboard extends Component
             'sale_count' => Dog::where('sale_status', SaleStatus::FORSALE->value)->count(),
             'not_for_sale_count' => Dog::where('sale_status', SaleStatus::NOTFORSALE->value)->count(),
             'stud_count' => Dog::whereHas('tags', fn($q) => $q->where('name', 'stud'))->count(),
+            'reserved' => Dog::where('sale_status', SaleStatus::RESERVED->value)->count(),
             'bitch_count' => Dog::whereHas('tags', fn($q) => $q->where('name', 'bitch'))->count(),
             'active_dogs' => Dog::where('status', DogStatus::ACTIVE->value)->count(),
             'pending_dogs' => Dog::where('status', DogStatus::PENDING->value)->count(),
@@ -50,6 +51,7 @@ class Dashboard extends Component
             'studCount' => $stats['stud_count'],
             'bitchCount' => $stats['bitch_count'],
             'activeDogs' => $stats['active_dogs'],
+            'reservedDogs' => $stats['reserved'],
             'pendingDogs' => $stats['pending_dogs'],
             'suspendedDogs' => $stats['suspended_dogs'],
             ]);

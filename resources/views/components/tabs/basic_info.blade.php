@@ -14,7 +14,7 @@
         @else
             <div class="flex gap-2">
                 <flux:button variant="danger" wire:click="cancel">Cancel</flux:button>
-                <flux:button color="primary" wire:click="save">Save</flux:button>
+                <flux:button color="primary" wire:click="updateInfo">Save</flux:button>
             </div>
         @endif
     </div>

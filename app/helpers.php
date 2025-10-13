@@ -42,7 +42,7 @@ if (! function_exists('cloudinary_url'))
 }
 
 if (! function_exists('cloudinary_upload')) {
-     function cloudinary_upload(UploadedFile $file, $folder_name = null, bool $display= false, string $unique_id = null ):?string
+     function cloudinary_upload(UploadedFile $file, string $unique_id,  $pid='_additional_image_' ,  $folder_name = null, bool $display= false, ):?string
     {
         if (empty($file)) {
             return null;
@@ -53,8 +53,11 @@ if (! function_exists('cloudinary_upload')) {
                 'folder' => $display?
                             'dogs/'. $folder_name:
                             $unique_id. '/'. $folder_name,
+                'overwrite' => true,
+                'public_id' => $unique_id . ($display? '_display_image' : $pid),
                 'use_filename' => true,
-                'unique_filename' => true,
+                'unique_filename' => false,
+                'invalidate' => true,
             ]
         );
 

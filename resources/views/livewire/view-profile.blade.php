@@ -26,39 +26,37 @@
 
             <!-- Profile Details -->
             <div class="lg:ml-10">
-                <h1 class="text-primary font-bold text-[40px]">{{$dog->name}}</h1>
+                <h1 class="text-primary font-bold text-[40px]">{{strtoupper($dog->name)}}</h1>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Pedigree:</span>
-                    <span class="break-words italic hover:underline text-blue-600 "><a target="_blank"
+                    <span class="break-words italic hover:underline text-primary "><a target="_blank"
                                                                                        href="{{$dog->pedigree}}">Click Here</a></span>
                 </div>
-                <div class="flex py-1 gap-6 items-center">
-                    <span class="font-bold text-xl min-w-[120px]">Gender:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->gender}}</span>
-                </div>
+                <!-- TODO: Use a component here -->
+                <x-list-detail title="Gender" :value="$dog->gender" />
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Age:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->age}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->age)}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Color:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->color}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->color)}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Head Size:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->head_size}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->head_size)}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Height:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->height}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->height)}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Class:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->class}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->class)}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Status:</span>
-                    <span class="break-words text-gray-300 ">{{$dog->sale_status->getStringValue()}}</span>
+                    <span class="break-words text-gray-300 ">{{ucwords($dog->sale_status->getStringValue())}}</span>
                 </div>
                 <div class="flex py-1 gap-6 items-center">
                     <span class="font-bold text-xl min-w-[120px]">Registries:</span>

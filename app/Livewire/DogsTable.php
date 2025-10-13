@@ -101,14 +101,15 @@ class DogsTable extends Component
 
 
             $display_image = $this->dog['display_image'];
-            $this->dog['display_image'] = cloudinary_upload($display_image,folder_name: config('app.cloudinary_display_image_folder'), display: true, );
+            $this->dog['display_image'] = cloudinary_upload($display_image, $this->dog['serial_no'], folder_name: config('app.cloudinary_display_image_folder'), display: true, );
 
 
             if ($this->additionalImageOne){
-               $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageOne,folder_name: config('app.cloudinary_additional_images_folder'), unique_id: $this->dog['serial_no']);
+               $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageOne, $this->dog['serial_no'], pid: '_additional_image_two',  folder_name: config('app.cloudinary_additional_images_folder'));
+
             }
             if ($this->additionalImageTwo){
-                $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageTwo,folder_name: config('app.cloudinary_additional_images_folder'), unique_id: $this->dog['serial_no']);
+                $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageTwo, $this->dog['serial_no'], pid: '_additional_image_two',  folder_name: config('app.cloudinary_additional_images_folder'));
             }
         } catch (\Exception $e) {
 

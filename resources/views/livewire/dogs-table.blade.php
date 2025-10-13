@@ -32,7 +32,7 @@
                     Age
                 </th>
                 <th class="px-5 py-3 text-left dark:text-white text-black font-medium">
-                    Status
+                    Sale Status
                 </th>
                 <th class="px-5 py-3 text-left dark:text-white text-black font-medium">
                     Action
@@ -55,7 +55,7 @@
                         {{ $dog->age }}
                     </td>
                     <td class="px-5 py-4">
-                        <x-status-badge :status="$dog->status->label()" :classes="$dog->status->classes()" />
+                        <x-status-badge :status="$dog->sale_status->label()" :classes="$dog->sale_status->classes()" />
                     </td>
                     <td class="px-5 py-4">
                         <a href="{{route('admin.dogs.manage', ['dog'=> $dog->id])}}" class="px-4 py-3 rounded-full bg-primary ">

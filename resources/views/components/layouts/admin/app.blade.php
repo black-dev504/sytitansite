@@ -26,6 +26,11 @@
                                wire:navigate>
                 {{ __('Dogs') }}
             </flux:navlist.item>
+            <flux:navlist.item icon="chart-bar" :href="route('admin.dogs.sales')" :current="request()->routeIs('admin.dogs.sales')"
+                               class="mt-2 data-current:!bg-primary data-current:!border-transparent  data-current:text-zinc-800"
+                               wire:navigate>
+                {{ __('Sales') }}
+            </flux:navlist.item>
 
         </flux:navlist.group>
     </flux:navlist>

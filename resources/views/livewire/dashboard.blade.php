@@ -85,7 +85,6 @@
     }
 
     function updateChart(data) {
-        const {statusChartData , saleChartData} = data;
         if (statusChart){
             statusChart.destroy()
         }
@@ -93,21 +92,19 @@
         if (salesChart){
             salesChart.destroy()
         }
-        console.log(data.status)
+         console.log(data.status)
          statusChart = createChart({name: dogChart, dataValues: data['status']});
-         salesChart = createChart({name:saleChart, labels:['For Sale', 'Not For Sale'], dataValues:data['sale'], type:'pie', backgroundColor:['#039855', '#E33B32'], cutOut: false });
+         salesChart = createChart({name:saleChart, labels:['For Sale', 'Not For Sale', 'Reserved'], dataValues:data['sale'], type:'pie', backgroundColor:['#039855', '#E33B32','#EEA23E'], cutOut: false });
 
     }
 
-    statusChart = createChart({name: dogChart, dataValues: @js([$activeDogs, $pendingDogs, $suspendedDogs])});
-     salesChart = createChart({name:saleChart, labels:['For Sale', 'Not For Sale'], dataValues:@js([$forSale, $notForSale]), type:'pie', backgroundColor:['#039855', '#E33B32'], cutOut: false });
-
-    document.addEventListener('livewire:initialized', () => {
-        Livewire.on('updateChart', (data) => {
-            updateChart(data);
-
+     statusChart = createChart({name: dogChart, dataValues: @js([$activeDogs, $pendingDogs, $suspendedDogs])});
+     salesChart = createChart({name:saleChart, labels:['For Sale', 'Not For Sale', 'Reserved'], dataValues:@js([$forSale, $notForSale, $reservedDogs]), type:'pie', backgroundColor:['#039855', '#E33B32','#EEA23E'], cutOut: false });
+     document.addEventListener('livewire:initialized', () => {
+            Livewire.on('updateChart', (data) => {
+                updateChart(data);
+            });
         });
-    });
 
 
 </script>
