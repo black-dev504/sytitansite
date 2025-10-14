@@ -13,9 +13,16 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'SYTITAN'),
     'admin_prefix' => env('ADMIN_PREFIX', 'admin.'),
     'domain' => env('APP_DOMAIN', 'sytitan.test'),
+
+    'organization' => [
+        'name' => 'Sytitan kennel',
+        'email' => 'sytitan1@gmail.com',
+        'phone' => '+(234) 8099363647',
+        'address' => 'Lagos, Nigeria',
+    ],
 
     /*
     |--------------------------------------------------------------------------

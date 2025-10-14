@@ -16,11 +16,13 @@ class Sales extends Component
 
     public  $selectedDog;
     public $invoice_no;
+    public $breed = 'American Bully';
 
     public $personal_info = [
         'name'=> '',
         'phone' => '',
-        'address' => ''
+        'address' => '',
+        'email'
         ];
     public $payment = [
         'price' => '',
@@ -33,6 +35,12 @@ class Sales extends Component
     public function generateInvoice(Dog $dog)
     {
         $this->invoice_no = '000';
+        $this->selectedDog = $dog->toArray();
+
+    }
+
+    public function generateContract(Dog $dog)
+    {
         $this->selectedDog = $dog->toArray();
 
     }

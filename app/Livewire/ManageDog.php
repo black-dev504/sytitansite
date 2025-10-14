@@ -46,6 +46,13 @@ class ManageDog extends Component
         $this->edit = $this->originalValues;
     }
 
+    public function updatedDisplayImage()
+    {
+        if ($this->dog->display_image) {
+            $this->displayImagePreview = $this->display_image->temporaryUrl();
+        }
+    }
+
     public function updatedAdditionalImageOne()
     {
         if ($this->additionalImageOne)
@@ -172,9 +179,18 @@ class ManageDog extends Component
             }
 
             $this->dog->update($this->imageEditValues);
+            $this->dispatch('show-toast', [
+                'message' => 'Dog images updated successfully!',
+                'type' => 'success',
+            ]);
             $this->dog = $this->dog->fresh();
             $this->editing = false;
-
+            $this->displayImagePreview = $this->dog->display_image;
+            if ($this->dog->additional_images)
+            {
+                $this->additionalImageOnePreview = $this->dog->additional_images[0];
+                $this->additionalImageTwoPreview = $this->dog->additional_images[1] ?: null;
+            }
 
 
         } catch (\Exception $e)

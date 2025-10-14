@@ -8,6 +8,7 @@
             <x-invoice-detail title="Invoice_no" model="invoice_no" />
             <x-invoice-detail title="Serial_no" model="selectedDog.serial_no" />
             <x-invoice-detail title="Name" model="selectedDog.name" />
+            <x-invoice-detail title="Breed" model="breed" />
             <x-invoice-detail title="Age" model="selectedDog.age" />
             <x-invoice-detail title="Gender" model="selectedDog.gender" />
             <x-invoice-detail title="Class" model="selectedDog.class" />
@@ -27,8 +28,8 @@
         <div class=" flex flex-col gap-3 border dark:border-white/10 rounded-xl w-full p-2">
             <div class="grid md:grid-cols-2 gap-3">
                 <flux:input wire:model="payment.price" label="Price *" placeholder="eg. $1000"/>
-                <flux:input wire:model="payment.currency" label="Currency" placeholder="0000 0000" />
-                <flux:select wire:model="payment.plan" label="Payment plan"  >
+                <flux:input wire:model="payment.currency" label="Currency *" placeholder="NGN" />
+                <flux:select wire:model="payment.plan" label="Payment plan *"  >
                     <flux:select.option>Choose method...</flux:select.option>
                     <flux:select.option>Full payment</flux:select.option>
                     <flux:select.option>Payment plan</flux:select.option>
@@ -40,7 +41,7 @@
                 <flux:input wire:model="payment.deposit" label="Deposit paid" placeholder="Dnter amount (if any)" />
                  <flux:input wire:model="payment.method" label="Amount in Words" placeholder="e.g Two million dollars only" />
             </div>
-            <flux:textarea  wire:model="payment.notes" label="Additional Notes" placeholder="e.g Notes" />
+            <flux:textarea  wire:model="payment.notes" label="Additional Notes" placeholder="e.g Payment terms and conditions" />
         </div>
 
         <flux:spacer />

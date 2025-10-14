@@ -45,8 +45,8 @@
                         <td class="px-10 py-4">
 
                             <div class="flex gap-2">
-                                <flux:modal.trigger name="" xmlns:flux="http://www.w3.org/1999/html">
-                                    <button  wire:click="" class="px-4 py-3 rounded-full bg-primary ">
+                                <flux:modal.trigger name="contract" xmlns:flux="http://www.w3.org/1999/html">
+                                    <button  wire:click="generateContract({{$dog->id}})" class="px-4 py-3 rounded-full bg-primary ">
                                        Generate Contract
                                     </button>
                                 </flux:modal.trigger>
@@ -79,4 +79,5 @@
     @endif
 
     <x-modals.invoice />
+    <x-modals.contract />
 </div>
