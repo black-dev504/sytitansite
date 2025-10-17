@@ -51,11 +51,18 @@
                                     </button>
                                 </flux:modal.trigger>
 
-                                <flux:modal.trigger name="invoice" xmlns:flux="http://www.w3.org/1999/html">
-                                    <button  wire:click="generateInvoice({{$dog->id}})" class="px-4 py-3 rounded-full bg-primary ">
-                                        Generate Invoice
-                                    </button>
-                                </flux:modal.trigger>
+
+                                @if($dog->invoice)
+                                    <a href="{{route('admin.dog.invoice', ['dog' => $dog->id]) }}"  class="px-4 py-3 rounded-full bg-primary ">
+                                            View Invoice
+                                        </a>
+                                @else
+                                    <flux:modal.trigger name="invoice" xmlns:flux="http://www.w3.org/1999/html">
+                                        <button  wire:click="invoice({{$dog->id}})" class="px-4 py-3 rounded-full bg-primary ">
+                                            Generate Invoice
+                                        </button>
+                                    </flux:modal.trigger>
+                                @endif
                             </div>
 
 

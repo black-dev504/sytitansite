@@ -9,10 +9,10 @@
         <flux:heading size="xl">Add New Dog Data</flux:heading>
             <h4 class="text-xl font-medium ">Images</h4>
             <div class=" flex flex-col gap-3 border dark:border-white/10 rounded-xl w-full p-2">
-                <x-img-upload model="dog.display_image" label="Display Image *" preview="displayImagePreview" />
+                <x-img-upload model="dog.display_image" label="Display Image *" preview="displayImagePreview"  :editing="true"/>
                 <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
-                    <x-img-upload model="additionalImageOne"  label="Additional Image 1 "  preview="additionalImageOnePreview" />
-                    <x-img-upload model="additionalImageTwo" label="Additional Image 2" preview="additionalImageTwoPreview"/>
+                    <x-img-upload model="additionalImageOne"  label="Additional Image 1 "  preview="additionalImageOnePreview" :editing="true" />
+                    <x-img-upload model="additionalImageTwo" label="Additional Image 2" preview="additionalImageTwoPreview" :editing="true"/>
                 </div>
             </div>
         <h4 class="text-xl font-medium ">Basic Info</h4>

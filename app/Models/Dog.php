@@ -46,4 +46,9 @@ class Dog extends Model
         return Attribute::get(fn ($value) => cloudinary_url($value));
     }
 
+    public function invoice()
+    {
+        return $this->HasOne(DogInvoice::class);
+    }
+
 }

@@ -17,6 +17,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "puppeteer": "^24.25.0",
         "toastify-js": "^1.12.0"
     }
 }

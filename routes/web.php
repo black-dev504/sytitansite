@@ -9,6 +9,7 @@ use App\Livewire\ManageDog;
 use App\Livewire\Puppies;
 use App\Livewire\Sales;
 use App\Livewire\Studs;
+use App\Livewire\ViewInvoice;
 use App\Livewire\ViewProfile;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,8 @@ Route::domain(config('app.admin_prefix').config('app.domain'))
     Route::get('/dogs', DogList::class)->name('dogs.list');
     Route::get('/dogs/sales', Sales::class)->name('dogs.sales');
     Route::get('/dogs/manage/{dog}', ManageDog::class)->name('dogs.manage');
+
+    Route::get('/invoice/{dog}', ViewInvoice::class)->name('dog.invoice');
 });
 require __DIR__.'/auth.php';
 
