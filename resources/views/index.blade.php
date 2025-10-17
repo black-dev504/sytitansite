@@ -13,4 +13,5 @@
     <x-landing.hero />
     <x-landing.info />
     <x-landing.dogs />
+    <x-landing.cta />
 @endsection

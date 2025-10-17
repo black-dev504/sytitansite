@@ -13,7 +13,16 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'SYTITAN'),
+    'admin_prefix' => env('ADMIN_PREFIX', 'admin.'),
+    'domain' => env('APP_DOMAIN', 'sytitan.test'),
+
+    'organization' => [
+        'name' => 'Sytitan kennel',
+        'email' => 'sytitan1@gmail.com',
+        'phone' => '+(234) 8099363647',
+        'address' => 'Lagos, Nigeria',
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -122,5 +131,8 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+    'cloudinary_display_image_folder' => env('CLOUDINARY_DISPLAY_IMAGE_FOLDER', 'display'),
+    'cloudinary_additional_images_folder' => env('CLOUDINARY_ADDITIONAL_IMAGES_FOLDER', 'additional_images'),
 
 ];

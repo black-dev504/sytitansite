@@ -64,10 +64,16 @@
                     <div x-show="index === 0" class="flex flex-col gap-y-2">
                         <h1 class="text-3xl font-bold text-gray-300">“Studs That Define the Breed”</h1>
                         <p class="mt-2 text-lg text-gray-500">Elite sires bred for power, structure, and temperament.</p>
-
+                    </div>
+                    <div x-show="index === 1" class="flex flex-col gap-y-2">
+                        <h1 class="text-3xl font-bold text-gray-300">“Broodstock That Raise Champions”</h1>
+                        <p class="mt-2 text-lg text-gray-500">Top-quality dams selected for health, maternal instinct, and exceptional pedigrees.</p>
                     </div>
 
-
+                    <div x-show="index === 2" class="flex flex-col gap-y-2">
+                        <h1 class="text-3xl font-bold text-gray-300">“Next-Gen Pups — Beginnings of Greatness”</h1>
+                        <p class="mt-2 text-lg text-gray-500">Healthy, well-socialized puppies with early training foundations and promising structure.</p>
+                    </div>
                 </div>
 
             </template>

@@ -1,0 +1,5 @@
+
+
+<svg {{$attributes->merge(['class'=>""])}}  width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 10.6294H15M2.5 5.62939H17.5M7.5 15.6294H12.5" stroke="#344054" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
