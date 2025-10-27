@@ -45,12 +45,12 @@
         <!-- Description Section -->
         <div class="w-full max-w-2xl mt-10">
             <h2 class="text-2xl font-bold text-primary mb-4">About {{$dog->name}}</h2>
-            <p class="text-gray-400 text-lg italic leading-relaxed">{{$dog->description ?: 'No description available'}}</p>
+            <p class="text-gray-400 text-base lg:text-lg italic leading-relaxed">{{$dog->description ?: 'No description available'}}</p>
         </div>
 
         <!-- Similar Dogs -->
         <div class="mt-12 items-center text-center ">
-            <h2 class="text-5xl text-primary font-semibold mb-6">SIMILAR BULLIES</h2>
+            <h2 class="text-3xl lg:text-5xl text-primary font-semibold mb-6">SIMILAR BULLIES</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 @foreach($similarDogs as $similarDog)
                     <x-dog-card :dog="$similarDog"/>
