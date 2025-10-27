@@ -8,8 +8,8 @@
             <template x-for="(tab, index) in ['Mission', 'Vision', 'Values']" :key="index">
                 <button @click="activeTab = tab"
                         class="rounded-lg px-4 py-3 w-full"
-                        :class="{' bg-white border shadow-md': activeTab === tab, 'text-gray-600 hover:bg-gray-300 ': activeTab !== tab }">
-                    <span x-text="tab" class="hidden sm:inline"></span>
+                        :class="{' bg-white border text-black shadow-md': activeTab === tab, 'text-gray-500 hover:bg-gray-300 ': activeTab !== tab }">
+                    <span x-text="tab" class="inline"></span>
                 </button>
             </template>
         </div>

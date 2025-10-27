@@ -22,10 +22,10 @@
         <flux:sidebar.item icon="calendar" href="#">UPCOMING</flux:sidebar.item>
 
 <!-- Todo: Add Favorites Feature -->
-        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">
+{{--        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">--}}
 {{--        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">--}}
 
-        </flux:sidebar.group>
+{{--        </flux:sidebar.group>--}}
     </flux:sidebar.nav>
 
     <flux:sidebar.spacer />

@@ -23,12 +23,13 @@
         }
 
 
-    }" class="flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-28 items-center w-full mx-auto p-4 sm:p-6">
+    }"
+         class="flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-28 items-center w-full mx-auto p-4 sm:p-6">
         <!-- Image Section -->
         <template x-for="(image,index) in images" :key="index">
             <div x-show="currentIndex === index" class="rounded-xl shadow-lg  overflow-hidden flex-1 w-full lg:w-1/2">
                 <img :src="image" :alt="Dog Image - 'index'"
-                    class="w-full h-auto max-h-[400px] md:max-h-none object-cover">
+                    class="w-full h-auto max-h-[350px] md:max-h-none object-cover">
             </div>
         </template>
 
@@ -36,9 +37,9 @@
         <div class="flex-1 w-full lg:w-1/2 text-white text-center lg:text-left">
             <h2 class="text-3xl sm:text-4xl font-semibold pb-4 sm:pb-6">Meet Our Dogs</h2>
 
-            <div class="border border-primary/10 bg-white/30 rounded-2xl  p-6 md:p-12 relative">
+            <div class="border border-primary/10 bg-white/30 rounded-2xl  px-6  md:p-12 relative">
                 <template x-for="(step,index) in steps" :key="index">
-                    <div class="flex items-center gap-4 h-28">
+                    <div class="flex items-center gap-4 h-20 md:h-28">
 
                         <div class="relative w-fit ">
                             <div class="w-10 h-10 rounded-full bg-[#F9F5FF] flex items-center justify-center relative  z-10"
@@ -62,17 +63,17 @@
             <template x-for="(step,index) in steps" :key="index">
                 <div x-show="currentIndex === index" class="mt-6 text-white/90 text-lg md:text-xl">
                     <div x-show="index === 0" class="flex flex-col gap-y-2">
-                        <h1 class="text-3xl font-bold text-gray-300">“Studs That Define the Breed”</h1>
-                        <p class="mt-2 text-lg text-gray-500">Elite sires bred for power, structure, and temperament.</p>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-300">“Studs That Define the Breed”</h1>
+                        <p class="mt-2 text-base md:text-lg text-gray-500">Elite sires bred for power, structure, and temperament.</p>
                     </div>
                     <div x-show="index === 1" class="flex flex-col gap-y-2">
-                        <h1 class="text-3xl font-bold text-gray-300">“Broodstock That Raise Champions”</h1>
-                        <p class="mt-2 text-lg text-gray-500">Top-quality dams selected for health, maternal instinct, and exceptional pedigrees.</p>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-300">“Broodstock That Raise Champions”</h1>
+                        <p class="mt-2 text-base md:text-lg text-gray-500">Top-quality dams selected for health, maternal instinct, and exceptional pedigrees.</p>
                     </div>
 
                     <div x-show="index === 2" class="flex flex-col gap-y-2">
-                        <h1 class="text-3xl font-bold text-gray-300">“Next-Gen Pups — Beginnings of Greatness”</h1>
-                        <p class="mt-2 text-lg text-gray-500">Healthy, well-socialized puppies with early training foundations and promising structure.</p>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-300">“Next-Gen Pups — Beginnings of Greatness”</h1>
+                        <p class="mt-2 text-base md:text-lg text-gray-500">Healthy, well-socialized puppies with early training foundations and promising structure.</p>
                     </div>
                 </div>
 
