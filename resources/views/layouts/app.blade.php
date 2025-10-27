@@ -24,7 +24,7 @@
 <x-navbar :logo="View::yieldContent('logo', 'assets/images/logo.svg')"  :bgColor="View::yieldContent('navbar-bg', 'bg-transparent')" :textColor="View::yieldContent('navbar-text', 'text-[#181818]')" :mobileMenuBg="View::yieldContent('mobile-menu-bg', 'bg-white')"
           :mobileMenuTextColor="View::yieldContent('mobile-menu-text', 'text-gray-800')" />
 
-<main class="min-h-screen">
+<main class="min-h-screen mx-auto w-full">
     @yield('content')
 </main>
 
