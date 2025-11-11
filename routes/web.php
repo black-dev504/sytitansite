@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Livewire\AllDogs;
 use App\Livewire\Bitches;
+use App\Livewire\ContactUs;
 use App\Livewire\Dashboard;
 use App\Livewire\DogList;
 use App\Livewire\Dogs;
@@ -20,6 +22,8 @@ Route::get('/studs', Studs::class)->name('dogs.studs');
 Route::get('/bitches', Bitches::class)->name('dogs.bitches');
 Route::get('/puppies', Puppies::class)->name('dogs.puppies');
 Route::get('/profile/{dog}', ViewProfile::class)->name('dogs.view');
+Route::resource('contact', ContactController::class)->only(['index', 'store']);
+
 
 // Protected routes
 Route::domain(config('app.admin_prefix').config('app.domain'))

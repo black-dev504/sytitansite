@@ -16,16 +16,10 @@
 
  }" class="relative">
 
-    <header  class="px-4 sm:px-8 lg:px-24 py-4 lg:py-6 flex items-center justify-between w-full transition-all duration-300 {{ $bgColor }}"
-             :class="{
-                'fixed top-0 left-0 right-0 z-50 shadow-md bg-white backdrop-blur-sm bg-opacity-90': isScrolled,
-                '{{ $textColor }}': !isScrolled,
-                'text-gray-800': isScrolled
-             }">
+    <header  class="px-4 sm:px-8 lg:px-24 py-4 lg:py-6 flex items-center justify-between w-full transition-all duration-300 {{ $bgColor }} {{$textColor}}">
 
         <a href="{{route('home')}}">
-            <img x-show="!isScrolled" src="{{asset($logo)}}" alt="logo" class="">
-            <img x-show="isScrolled" src="{{asset('assets/images/light-logo.svg')}}" alt="logo" class="w-[140px] lg:w-[184px] h-[24px] lg:h-[30px]" x-cloak>
+            <img  src="{{asset($logo)}}" alt="logo" class="">
         </a>
 
 
@@ -41,7 +35,7 @@
                     <a class="hover:text-primary transition-colors" :class="{ 'text-primary font-medium: checkActiveRoute('' }" href="{{route('home')}}">Our Program</a>
                 </li>
                 <li>
-                     <a class="text-primary transition-colors" :class="{ 'text-primary font-medium: checkActiveRoute('' }" href="{{route('home')}}">Contact Us</a>
+                     <a class="text-primary transition-colors" :class="{ 'text-primary font-medium: checkActiveRoute('' }" href="{{route('contact.store')}}">Contact Us</a>
                 </li>
 
                 </ul>
