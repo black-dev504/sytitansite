@@ -3,7 +3,7 @@
 @section('title', 'SYTITAN')
 
 @section('logo', 'assets/images/logo.svg')
-@section('navbar-bg', 'bg-dark border-b border-white/20')
+@section('navbar-bg', 'bg-dark')
 @section('navbar-text', 'text-white/70')
 @section('textColor', 'text-white')
 

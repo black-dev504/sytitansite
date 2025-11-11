@@ -37,7 +37,7 @@
         <div class="flex-1 w-full lg:w-1/2 text-white text-center lg:text-left">
             <h2 class="text-3xl sm:text-4xl font-semibold pb-4 sm:pb-6">Meet Our Dogs</h2>
 
-            <div class="border border-primary/10 bg-white/30 rounded-2xl  px-6  md:p-12 relative">
+            <div class="border border-primary/10 bg-white/30 rounded-2xl max-w-md lg:mx-0 mx-auto px-6  md:p-12 relative">
                 <template x-for="(step,index) in steps" :key="index">
                     <div class="flex items-center gap-4 h-20 md:h-28">
 
