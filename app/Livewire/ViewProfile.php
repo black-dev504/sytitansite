@@ -11,6 +11,7 @@ class ViewProfile extends Component
     public $mainImage;
     public $sideImages = [];
     public $id;
+    public $similarDogs = [];
 
     public function setMainImage($image)
     {
@@ -21,20 +22,19 @@ class ViewProfile extends Component
         $this->dog = $dog;
         $this->mainImage = $dog->display_image;
         $this->sideImages = [$this->mainImage, ...$dog->additional_images];
+        $tags = $this->dog->tags->pluck('name')->toArray();
 
+        $this->similarDogs = Dog::whereHas('tags', function ($query) use ($tags) {
+        $query->whereIn('name', $tags);
+    })->where('id', '!=', $this->dog->id)->inRandomOrder()->take(3)->get();
 
-        logger($this->sideImages);
 
     }
 
     public function render()
     {
-        $tags = $this->dog->tags->pluck('name')->toArray();
         return view('livewire.view-profile', [
             'dog' => $this->dog,
-            'similarDogs' => Dog::whereHas('tags', function ($query) use ($tags) {
-                                $query->whereIn('name', $tags);
-                            })->where('id', '!=', $this->dog->id)->inRandomOrder()->take(3)->get()
         ]);
     }
 }

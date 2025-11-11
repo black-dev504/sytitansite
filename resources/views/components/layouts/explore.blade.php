@@ -21,18 +21,14 @@
         <flux:sidebar.item icon="sparkles" href="{{route('dogs.puppies')}}" class="{{ request()->routeIs('dogs.puppies') ? '!bg-primary !text-black ' : '' }}">PUPPIES</flux:sidebar.item>
         <flux:sidebar.item icon="calendar" href="#">UPCOMING</flux:sidebar.item>
 
+<!-- Todo: Add Favorites Feature -->
+{{--        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">--}}
+{{--        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">--}}
 
-        <flux:sidebar.group expandable icon="star" heading="Favorites" class="grid">
-
-        </flux:sidebar.group>
+{{--        </flux:sidebar.group>--}}
     </flux:sidebar.nav>
 
     <flux:sidebar.spacer />
-
-    <flux:sidebar.nav>
-        <flux:sidebar.item icon="cog-6-tooth" href="#">Settings</flux:sidebar.item>
-        <flux:sidebar.item icon="inbox" href="#">Contact Us</flux:sidebar.item>
-    </flux:sidebar.nav>
 
     <flux:dropdown position="top" align="start" class="max-lg:hidden">
         <flux:sidebar.item icon="link-slash" >Connect With Us </flux:sidebar.item>
@@ -41,7 +37,7 @@
             <flux:menu.radio.group>
 
                 <a href="https://www.facebook.com/share/198j9aDnkT/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-                    <flux:menu.radio ><x-icons.facebook /> <span class="ml-2">Facebook</span></flux:menu.radio>
+                    <flux:menu.radio  ><x-icons.facebook /> <span class="ml-2">Facebook</span></flux:menu.radio>
                 </a>
                 <a href="https://www.instagram.com/getkrystalhr?igsh=NGo4YmRuenZ1cWIx&utm_source=qr" target="_blank" rel="noopener noreferrer">
                     <flux:menu.radio ><x-icons.instagram /> <span class="ml-2">Instagram</span></flux:menu.radio>

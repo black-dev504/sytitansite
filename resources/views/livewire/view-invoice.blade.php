@@ -3,7 +3,7 @@
 
         {{-- Header Actions --}}
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-3xl font-bold">Invoice {{ $invoice->invoice_number }}</h1>
+            <h1 class="text-3xl font-bold">Invoice for {{ strtoupper($dog->name) }}</h1>
 
             <div class="flex space-x-3">
                 <button wire:click="downloadPdf"

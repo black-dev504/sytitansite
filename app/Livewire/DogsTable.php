@@ -105,7 +105,7 @@ class DogsTable extends Component
 
 
             if ($this->additionalImageOne){
-               $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageOne, $this->dog['serial_no'], pid: '_additional_image_two',  folder_name: config('app.cloudinary_additional_images_folder'));
+               $this->dog['additional_images'][] = cloudinary_upload($this->additionalImageOne, $this->dog['serial_no'], pid: '_additional_image_one',  folder_name: config('app.cloudinary_additional_images_folder'));
 
             }
             if ($this->additionalImageTwo){
