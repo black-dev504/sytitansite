@@ -40,7 +40,8 @@ RUN npm install && npm run build
 # 9. Set permissions
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# 10. Configure Apache
+
+# 10. Configure Apache DocumentRoot
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/000-default.conf
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf
@@ -48,5 +49,18 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.
 # 11. Enable mod_rewrite
 RUN a2enmod rewrite
 
-# 12. Expose Port 80
+# 12. CREATE A STARTUP SCRIPT
+# This script runs migrations, then starts Apache
+RUN echo "#!/bin/sh\n" \
+         "php artisan config:clear\n" \
+         "php artisan migrate --force\n" \
+         "apache2-foreground" > /usr/local/bin/start.sh
+
+# Make the script executable
+RUN chmod +x /usr/local/bin/start.sh
+
+# 13. Expose Port 80
 EXPOSE 80
+
+# 14. Set the startup command
+CMD ["/usr/local/bin/start.sh"]
